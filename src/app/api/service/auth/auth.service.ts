@@ -1,4 +1,4 @@
-import { httpRequest } from "../http/http.helper";
+import { httpRequest } from "../../http/http.helper";
 import type { LoginType } from "./schema/login.schema";
 import type { RegisterType } from "./schema/register.schema";
 import type { AuthType } from "./types/auth.type";
