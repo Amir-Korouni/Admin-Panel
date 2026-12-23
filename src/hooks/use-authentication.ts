@@ -1,4 +1,4 @@
-import type { AuthType } from "@/app/api/service/types/auth.type";
+import type { AuthType } from "@/app/api/service/auth/types/auth.type";
 import { toast } from "@/components/ui/toast";
 import { useNavigate } from "@tanstack/react-router";
 
