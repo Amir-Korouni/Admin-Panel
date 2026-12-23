@@ -1,0 +1,25 @@
+{
+    "register": [
+        {
+            "id": "1",
+            "FullName": "Amir",
+            "email": "amir@example.com",
+            "password": "12345678",
+            "confirm-password": "12345678"
+        },
+        {
+            "id": "2",
+            "FullName": "Amir",
+            "email": "amir@example.com",
+            "password": "12345678",
+            "confirm-password": "12345678"
+        }
+    ],
+    "Login": [
+        {
+            "id": "1",
+            "email": "amir@example.com",
+            "password": "12345678"
+        }
+    ]
+}
