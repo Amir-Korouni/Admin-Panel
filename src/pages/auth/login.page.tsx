@@ -1,5 +1,5 @@
-import { signIn } from "@/app/api/service/auth.service";
-import type { LoginType } from "@/app/api/service/schema/login.schema";
+import { signIn } from "@/app/api/service/auth/auth.service";
+import type { LoginType } from "@/app/api/service/auth/schema/login.schema";
 import { LoginForm } from "@/components/login-form";
 import { useAuthentication } from "@/hooks/use-authentication";
 

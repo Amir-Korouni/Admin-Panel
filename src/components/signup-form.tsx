@@ -27,7 +27,7 @@ import {
 
 import { Link, useNavigate, } from "@tanstack/react-router";
 import React, { useState } from "react";
-import { RegisterSchema, type RegisterType } from "@/app/api/service/schema/register.schema";
+import { RegisterSchema, type RegisterType } from "@/app/api/service/auth/schema/register.schema";
 import { useTranslation } from "react-i18next";
 
 type SignupType = {

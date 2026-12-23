@@ -24,10 +24,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { LoginSchema, type LoginType } from "@/app/api/service/schema/login.schema";
-import { safeParse } from "zod";
+import { LoginSchema, type LoginType } from "@/app/api/service/auth/schema/login.schema";
 import { useTranslation } from "react-i18next";
 
 type LoginFormProp = {

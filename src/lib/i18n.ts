@@ -11,12 +11,6 @@ i18n
   .init({
     resources: {
       en: {
-
-
-
-
-
-        
         translation: en,
       },
       fa: {
