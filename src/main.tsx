@@ -5,7 +5,7 @@ import { routeTree } from './routeTree.gen.ts'
 import { StrictMode } from 'react'
 import ThemeProvider from './lib/providers/ThemeProviders.tsx'
 import { Toaster } from 'sonner'
-import "@/lib/i18n";
+import "@/lib/i18n/i18n.ts";
 import I18nProvider from './lib/providers/I18nProvider.tsx'
 
 const router = createRouter({

@@ -4,6 +4,9 @@ import LanguageDetector from "i18next-browser-languagedetector";
 
 import en from "@/locales/en/language.en.json";
 import fa from "@/locales/fa/language.fa.json";
+import de from "@/locales/de/language.de.json";
+
+import { supportedLanguages } from "./language.config";
 
 i18n
   .use(LanguageDetector)
@@ -13,16 +16,19 @@ i18n
       en: {
         translation: en,
       },
+
       fa: {
         translation: fa,
       },
+
+      de: {
+        translation: de,
+      },
     },
 
-    lng: "fa",
-    
-    fallbackLng: "en",
+    fallbackLng: "fa",
 
-    supportedLngs: ["en", "fa"],
+    supportedLngs: supportedLanguages,
 
     defaultNS: "translation",
 

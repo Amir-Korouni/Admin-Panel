@@ -1,4 +1,5 @@
 Design 1 Signup:
+
 ```tsx
 import { cn } from "@/lib/utils";
 
@@ -362,21 +363,21 @@ export function SignupForm({
 }
 ```
 
-
 Design 1 Signin:
-```tsx
-import { cn } from "cn"
 
-import { Button } from "src/components/ui/button"
-import { Card, CardContent } from "src/components/ui/card"
+```tsx
+import { cn } from "cn";
+
+import { Button } from "src/components/ui/button";
+import { Card, CardContent } from "src/components/ui/card";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "src/components/ui/field"
-import { Input } from "src/components/ui/input"
+} from "src/components/ui/field";
+import { Input } from "src/components/ui/input";
 
 export function LoginForm({
   className,
@@ -469,7 +470,15 @@ export function LoginForm({
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  )
+  );
 }
-
 ```
+
+Please check it in Code review:
+
+| Pattern   | پیاده‌سازی          | مسئولیت                           |
+| --------- | ------------------- | --------------------------------- |
+| Singleton | i18next instance    | مدیریت یکپارچه وضعیت ترجمه        |
+| Strategy  | language.config.ts  | مدیریت رفتار اختصاصی هر زبان      |
+| Facade    | language.service.ts | ارائه رابط ساده برای تغییر زبان   |
+| Observer  | react-i18next       | اطلاع‌رسانی تغییرات زبان به React |

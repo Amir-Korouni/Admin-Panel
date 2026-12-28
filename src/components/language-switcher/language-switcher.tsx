@@ -2,53 +2,59 @@ import { useTranslation } from "react-i18next";
 import { Languages, Check } from "lucide-react";
 
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 import { Button } from "@/components/ui/button";
 
+import {
+  languageStrategies,
+  getLanguageStrategy,
+  type LanguageCode,
+} from "@/lib/i18n/language.config";
+
+import { languageService } from "@/lib/i18n/language.service";
+
 export function LanguageSwitcher() {
-    const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
-    const currentLanguage = i18n.language.startsWith("fa") ? "fa" : "en";
+  const currentLanguage = getLanguageStrategy(
+    i18n.resolvedLanguage ?? i18n.language,
+  ).code;
 
-    const changeLanguage = (language: "en" | "fa") => {
-        if (currentLanguage !== language) {
-            i18n.changeLanguage(language);
+  const changeLanguage = async (language: LanguageCode) => {
+    if (currentLanguage === language) return;
+
+    await languageService.changeLanguage(language);
+  };
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="outline" size="icon" aria-label={t("app.language")}>
+            <Languages className="size-4" />
+          </Button>
         }
-    };
+      />
 
-    return (
-        <DropdownMenu>
-            <DropdownMenuTrigger render={
-                <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label="Change language"
-                >
-                    <Languages className="size-4" />
-                </Button>
-            }>
-            </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-36">
+        {Object.values(languageStrategies).map((language) => (
+          <DropdownMenuItem
+            key={language.code}
+            onClick={() => changeLanguage(language.code)}
+          >
+            <span>{language.name}</span>
 
-            <DropdownMenuContent align="end" className="min-w-36">
-                <DropdownMenuItem onClick={() => changeLanguage("en")}>
-                    <span>English</span>
-                    {currentLanguage === "en" && (
-                        <Check className="ml-auto size-4" />
-                    )}
-                </DropdownMenuItem>
-
-                <DropdownMenuItem onClick={() => changeLanguage("fa")}>
-                    <span>فارسی</span>
-                    {currentLanguage === "fa" && (
-                        <Check className="ml-auto size-4" />
-                    )}
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
-    );
+            {currentLanguage === language.code && (
+              <Check className="ms-auto size-4" />
+            )}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }
