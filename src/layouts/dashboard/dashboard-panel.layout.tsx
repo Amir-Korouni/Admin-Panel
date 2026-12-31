@@ -1,7 +1,7 @@
 import ThemeToggle from "@/components/theme-toggle/ThemeToggle";
 import type { PropsWithChildren } from "react";
 
-const AdminLayout = ({ children }: PropsWithChildren) => {
+const DashboardLayout = ({ children }: PropsWithChildren) => {
     return (<>
         <div>
             {children}
@@ -10,4 +10,4 @@ const AdminLayout = ({ children }: PropsWithChildren) => {
     </>);
 }
 
-export default AdminLayout;
+export default DashboardLayout;

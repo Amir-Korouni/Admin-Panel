@@ -16,7 +16,7 @@ import {
   type LanguageCode,
 } from "@/lib/i18n/language.config";
 
-import { languageService } from "@/lib/i18n/language.service";
+import {languageService} from "@/lib/i18n"
 
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
